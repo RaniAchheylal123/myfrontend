@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyStore — Products</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a class="logo" href="../home/index.html"><span class="logo-mark">My</span><span class="logo-name">Store</span></a>
+
+      <form class="header-search" role="search" action="#" onsubmit="return false;">
+        <input id="global-search" type="search" placeholder="Search products, categories..." aria-label="Search products" />
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="nav-list" class="nav-list">
+          <li><a href="../home/index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html" class="nav-link">Products</a></li>
+          <li><a href="../about/index.html" class="nav-link">About</a></li>
+          <li><a href="../contact/index.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-btn" href="../contact/index.html">Log in</a>
+        <a class="cart-btn" href="#" aria-label="View cart">Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+
+    <div class="header-hero">
+      <h1>Products</h1>
+      <p class="lead">Filter by category or browse all products.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Categories</h2>
+      <nav id="categories" class="categories">
+        <!-- categories rendered by JS -->
+      </nav>
+    </aside>
+
+    <section id="products-section" class="products-section">
+      <div class="products-controls">
+        <span id="results-info"></span>
+      </div>
+      <div id="products" class="products-grid">
+        <!-- product cards rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 My Store — Built with care.</p>
+  </footer>
+
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

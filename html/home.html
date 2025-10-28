@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Spotlight — Home</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a class="logo" href="home.html"><span class="brand-name">Sports Spotlight</span></a>
+
+      <form class="header-search" role="search" action="#" onsubmit="return false;">
+        <input id="global-search" type="search" placeholder="Search for sports gear…" aria-label="Search products" />
+        <button id="global-search-btn" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="nav-list" class="nav-list">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li><a href="products/index.html" class="nav-link">Products</a></li>
+          <li><a href="../about/index.html" class="nav-link">About</a></li>
+          <li><a href="../contact/index.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-btn" href="../auth/login.html">Log in</a>
+        <a class="cart-btn" href="/html/cart.html" aria-label="View cart">Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+
+    <div class="header-hero">
+      <h1>Welcome to Sports Spotlight</h1>
+      <p class="lead">Curated products across apparel, electronics, home & accessories.</p>
+
+      <!-- REPLACED: cleaner sports-focused banner (removed extra CTAs and chips) -->
+      <section class="home-banner sports-banner" aria-label="Sports collections"
+               style="background-image: linear-gradient(135deg, rgba(6,18,98,0.88), rgba(37,99,235,0.72)), url('https://source.unsplash.com/1200x600/?sports,fitness');">
+        <div class="sports-banner__bg" role="img" aria-hidden="true" style="background-image: none;"></div>
+        <div class="sports-banner__inner">
+          <div class="sports-banner__left">
+            <span class="badge">New • 2025</span>
+            <h2 class="sports-banner__title">Gear up. Go further.</h2>
+            <p class="sports-banner__subtitle">Top-performing running shoes, outdoor essentials and fitness tech — built for athletes and weekend warriors.</p>
+          </div>
+
+          <div class="sports-banner__media" aria-hidden="true">
+            <!-- real dummy images from Unsplash (category queries) -->
+            <img src="https://www.kreedon.com/_next/image?url=https%3A%2F%2Fwww.kreedon.in%2Fwp-content%2Fuploads%2F2024%2F06%2Freflective-running-gear.jpg&w=3840&q=70" alt="Running gear" class="media media--front" />
+            <img src="https://m.media-amazon.com/images/I/71AyxR0yeeL.jpg" alt="Fitness gear" class="media media--back" />
+          </div>
+        </div>
+
+        <svg class="sports-banner__accent" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,40 C150,80 650,0 800,40 L800,80 L0,80 Z" fill="rgba(255,255,255,0.06)"/>
+        </svg>
+      </section>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <section style="padding:1.25rem 0;">
+      <h2>Featured</h2>
+      <p class="lead">Hand-picked recommendations to get you started.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;">
+        <a class="card" href="products/index.html?tag=running" title="Running">
+          <div class="media"><img src="https://source.unsplash.com/600x400/?running" alt="Running" /></div>
+          <div class="body"><h3>Running</h3><p class="price-row"><span class="price">Explore running gear</span></p></div>
+        </a>
+
+        <a class="card" href="products/index.html?tag=outdoor" title="Outdoor">
+          <div class="media"><img src="https://source.unsplash.com/600x400/?backpack,outdoor" alt="Outdoor" /></div>
+          <div class="body"><h3>Outdoor</h3><p class="price-row"><span class="price">Gear for the outdoors</span></p></div>
+        </a>
+
+        <a class="card" href="products/index.html?tag=fitness" title="Fitness">
+          <div class="media"><img src="https://source.unsplash.com/600x400/?fitness,equipment" alt="Fitness" /></div>
+          <div class="body"><h3>Fitness</h3><p class="price-row"><span class="price">Fitness & wearables</span></p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a class="logo" href="home.html"><span class="brand-name">Sports Spotlight</span></a>
+        <p class="muted">Quality gear for athletes and weekend warriors.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="home.html" target="_blank" rel="noopener noreferrer">Home</a></li>
+          <li><a href="products/index.html" target="_blank" rel="noopener noreferrer">Products</a></li>
+          <li><a href="../about/index.html" target="_blank" rel="noopener noreferrer">About</a></li>
+          <li><a href="../contact/index.html" target="_blank" rel="noopener noreferrer">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address class="muted contact-block">
+          Email: <a href="mailto:raniachheylal24@navgurukul.org" target="_blank" rel="noopener noreferrer">raniachheylal24@navgurukul.org</a><br/>
+          Phone: <a href="tel:+9311831213" target="_blank" rel="noopener noreferrer">+91 93118 31213</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="social">
+          <a class="social-link" href="https://www.instagram.com/r.kumari_17" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a class="social-link" href="https://www.facebook.com/rani.kumari" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="muted">&copy; 2025 Sports Spotlight — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

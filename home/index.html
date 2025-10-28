@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Spotlight — Home</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <!-- Page-specific tweaks: remove decorations and add subtle overlay/shadow for featured cards -->
+  <style>
+  /* remove underlines/borders on cards and inner elements */
+  a.card, a.card * { text-decoration: none !important; color: inherit !important; border: none !important; outline: none !important; }
+
+  /* modern card surface: soft background and subtle shadow (no harsh lines) */
+  a.card {
+    display:block;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.06);
+    overflow: hidden;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  /* image area: remove border, add gentle rounded image and subtle overlay */
+  a.card .media { position: relative; overflow: hidden; }
+  a.card .media img {
+    display:block;
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 8px 22px rgba(2,6,23,0.06);
+    transition: transform .35s ease;
+  }
+  a.card .media::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.00) 40%, rgba(0,0,0,0.22) 100%);
+    pointer-events: none;
+  }
+
+  /* body/text area: slightly elevated white card with no lines */
+  a.card .body {
+    background: rgba(255,255,255,0.97);
+    padding: 0.85rem;
+    border-radius: 0 0 10px 10px;
+    margin-top: -8px; /* slight overlap for modern look */
+    box-shadow: none;
+  }
+  a.card h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; color: #081126; }
+  a.card p { margin:0; color: #4b5563; font-weight: 500; }
+
+  /* hover: gentle lift and image scale */
+  a.card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(2,6,23,0.12); }
+  a.card:hover .media img { transform: scale(1.03); }
+
+  /* remove link underlines in footer/social on this page */
+  .footer-links a, .social-link { text-decoration: none !important; border: none !important; }
+
+  /* accessible focus */
+  a.card:focus { box-shadow: 0 0 0 4px rgba(37,99,235,0.10); }
+
+  /* search button styles */
+  .search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 0.5rem;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(2,6,23,0.1);
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+  }
+  .search-btn:hover {
+    background: rgba(37,99,235,0.08);
+    transform: translateY(-2px);
+  }
+  .search-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.10);
+  }
+
+  /* make featured product cards size to their content (no extra blank space) */
+  .products-grid a.card,
+  .card {
+    height: auto !important;
+    min-height: 0;
+  }
+
+  /* let the media area adapt to image size (no fixed height) */
+  .card .media {
+    height: auto !important;
+    padding: 0;
+    display:block;
+  }
+
+  /* images scale responsively, constrained by max-height for uniform cards */
+  .card .media img,
+  .card img {
+    width: 100%;
+    height: auto;
+    max-height: 200px; /* uniform visual height */
+    display:block;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+
+  /* ensure body doesn't stretch to fill card — fits content only */
+  .card .body {
+    flex: 0 0 auto !important;
+    padding: 0.85rem;
+  }
+
+  /* small screens: slightly smaller images to keep cards compact */
+  @media (max-width:600px) {
+    .card .media img,
+    .card img { max-height: 140px; }
+  }
+  </style>
+
+</head>
+<body>
+  <header class="site-header" id="home">
+	<div class="header-inner">
+		<a class="logo" href="index.html"><span class="brand-name">Sports Spotlight</span></a>
+
+		<form class="header-search" role="search" action="#" onsubmit="return false;">
+			<input id="global-search" type="search" placeholder="Search for sports gear…" aria-label="Search products" />
+			<button id="global-search-btn" class="search-btn" aria-label="Search">🔍</button>
+		</form>
+
+		<!-- Live search dropdown (populated by JS) -->
+		<div id="search-dropdown" class="search-dropdown" aria-live="polite" aria-atomic="true" hidden></div>
+
+		<nav class="main-nav" aria-label="Main navigation">
+			<ul id="nav-list" class="nav-list">
+				<li><a href="index.html" class="nav-link">Home</a></li>
+				<li><a href="../products/index.html" class="nav-link">Products</a></li>
+				<li><a href="../about/index.html" class="nav-link">About</a></li>
+				<li><a href="../contact/index.html" class="nav-link">Contact</a></li>
+			</ul>
+		</nav>
+
+		<div class="header-actions">
+			<a class="login-btn" href="../auth/login.html">Log in</a>
+			<a class="cart-btn" href="/html/cart.html" aria-label="View cart">Cart <span class="cart-count">0</span></a>
+		</div>
+	</div>
+
+	<div class="header-hero">
+      <h1>Welcome to Sports Spotlight</h1>
+      <p class="lead">Curated products across apparel, electronics, home & accessories.</p>
+
+      <!-- REPLACED: richer sports-focused banner with real dummy images -->
+      <section class="home-banner sports-banner" aria-label="Sports collections"
+               style="background-image: linear-gradient(135deg, rgba(6,18,98,0.88), rgba(37,99,235,0.72)), url('https://source.unsplash.com/1200x600/?sports,fitness');">
+        <div class="sports-banner__bg" role="img" aria-hidden="true" style="background-image: none;"></div>
+        <div class="sports-banner__inner">
+          <div class="sports-banner__left">
+            <span class="badge">New • 2025</span>
+            <h2 class="sports-banner__title">Gear up. Go further.</h2>
+            <p class="sports-banner__subtitle">Top-performing running shoes, outdoor essentials and fitness tech — built for athletes and weekend warriors.</p>
+          </div>
+
+          <div class="sports-banner__media" aria-hidden="true">
+            <!-- real dummy images from Unsplash (category queries) -->
+            <img src="https://www.kreedon.com/_next/image?url=https%3A%2F%2Fwww.kreedon.in%2Fwp-content%2Fuploads%2F2024%2F06%2Freflective-running-gear.jpg&w=3840&q=70" alt="Running gear" class="media media--front" />
+            <img src="https://m.media-amazon.com/images/I/71AyxR0yeeL.jpg" alt="Fitness gear" class="media media--back" />
+          </div>
+        </div>
+
+        <svg class="sports-banner__accent" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,40 C150,80 650,0 800,40 L800,80 L0,80 Z" fill="rgba(255,255,255,0.06)"/>
+        </svg>
+      </section>
+
+    </div>
+  </header>
+
+  <!-- Live search results (populated by js/script.js) -->
+  <div id="live-search-results" class="live-search-results" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <!-- small page-local styles for live results -->
+  <style>
+  /* filepath: /home/admin-022/projects/welcome/home/index.html (page-local) */
+  .live-search-results{
+    max-width:1100px;margin:1rem auto;padding:0 1rem;display:grid;gap:.8rem;
+  }
+  .live-card{
+    display:flex;gap:.75rem;align-items:center;background:#fff;padding:.6rem;border-radius:10px;box-shadow:0 8px 20px rgba(2,6,23,0.06);
+    text-decoration:none;color:inherit;
+  }
+  .live-card img{width:86px;height:64px;object-fit:cover;border-radius:8px;flex:0 0 86px}
+  .live-card .meta{display:flex;flex-direction:column;gap:.25rem}
+  .live-card .meta .title{font-weight:700;color:var(--accent-600)}
+  .live-card .meta .muted{color:var(--muted-2);font-size:.95rem}
+  @media (max-width:700px){ .live-card{flex-direction:row} .live-card img{width:90px;height:64px} }
+  </style>
+
+  <main class="container">
+    <section style="padding:1.25rem 0;">
+      <h2>Featured</h2>
+      <p class="lead">Hand-picked recommendations to get you started.</p>
+      <!-- minimal featured list (static) -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;">
+        <!-- Running category: opens Products page filtered by tag=running -->
+        <a class="card" href="../products/index.html?tag=running" title="Running">
+          <div class="media"><img src="https://articles-1mg.gumlet.io/articles/wp-content/uploads/2017/05/rsz_shutterstock_547520209.jpg?compress=true&quality=80&w=640&dpr=2.6" alt="Running" /></div>
+          <div class="body"><h3>Running</h3><p class="price-row"><span class="price">Explore running gear</span></p></div>
+        </a>
+
+        <!-- Backpack / Outdoor category -->
+        <a class="card" href="../products/index.html?tag=outdoor" title="Outdoor">
+          <div class="media"><img src="https://cdn.shopify.com/s/files/1/1816/9327/files/s-b-vonlanthen-D75_5tWZDQ4-unsplash_480x480.jpg?v=1684239393" alt="Outdoor" /></div>
+          <div class="body"><h3>Outdoor</h3><p class="price-row"><span class="price">Gear for the outdoors</span></p></div>
+        </a>
+
+        <!-- Fitness / Wearables category -->
+        <a class="card" href="../products/index.html?tag=fitness" title="Fitness">
+          <div class="media"><img src="https://hips.hearstapps.com/hmg-prod/images/best-workout-equipment-644c2a3e52617.jpg" alt="Fitness" /></div>
+          <div class="body"><h3>Fitness</h3><p class="price-row"><span class="price">Fitness & wearables</span></p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- updated footer -->
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a class="logo" href="index.html"><span class="brand-name">Sports Spotlight</span></a>
+        <p class="muted">Quality gear for athletes and weekend warriors.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" target="_blank" rel="noopener noreferrer">Home</a></li>
+          <li><a href="../products/index.html" target="_blank" rel="noopener noreferrer">Products</a></li>
+          <li><a href="../about/index.html" target="_blank" rel="noopener noreferrer">About</a></li>
+          <li><a href="../contact/index.html" target="_blank" rel="noopener noreferrer">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address class="muted contact-block">
+          Email: <a href="mailto:raniachheylal24@navgurukul.org" target="_blank" rel="noopener noreferrer">raniachheylal24@navgurukul.org</a><br/>
+          Phone: <a href="tel:+9311831213" target="_blank" rel="noopener noreferrer">+91 93118 31213</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="social">
+          <a class="social-link" href="https://www.instagram.com/r.kumari_17" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a class="social-link" href="https://www.facebook.com/rani.kumari" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="muted">&copy; 2025 Sports Spotlight — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

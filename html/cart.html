@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Spotlight — Cart</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="home.html"><span class="brand-name">Sports Spotlight</span></a>
+
+      <form class="header-search" role="search" action="#" onsubmit="return false;">
+        <input id="global-search" type="search" placeholder="Search for sports gear…" aria-label="Search products" />
+        <button id="global-search-btn" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="home.html" class="nav-link">Home</a></li>
+          <li><a href="products/index.html" class="nav-link">Products</a></li>
+          <li><a href="../about/index.html" class="nav-link">About</a></li>
+          <li><a href="../contact/index.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-btn" href="../auth/login.html">Log in</a>
+        <a class="cart-btn" href="/html/cart.html">Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="cart-surface">
+      <div id="cart-root">
+        <div class="cart-empty">Loading cart…</div>
+      </div>
+    </div>
+
+    <div style="max-width:1100px;margin:1rem auto;text-align:center">
+      <a href="products/index.html" class="btn" style="background:transparent;border:1px solid rgba(15,23,42,0.06)">Continue shopping</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a class="logo" href="home.html"><span class="brand-name">Sports Spotlight</span></a>
+        <p class="muted">Quality gear for athletes and weekend warriors.</p>
+      </div>
+      <!-- ...existing footer columns... -->
+    </div>
+
+    <div class="footer-bottom">
+      <p class="muted">&copy; 2025 Sports Spotlight — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // cart page script — card-based layout
+    const CART_KEY = 'mystore_cart';
+    const root = document.getElementById('cart-root');
+
+    function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }catch(e){ return []; } }
+    function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCartCountUI(); }
+    function updateCartCountUI(){
+      const count = loadCart().reduce((s,it)=> s + (it.qty||0), 0);
+      document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+    }
+    function formatPrice(v){ return '$' + v.toFixed(2); }
+
+    function renderCart(){
+      const cart = loadCart();
+      if (!cart || cart.length === 0) {
+        root.innerHTML = '<div class="cart-empty">Your cart is empty. <a href="products/index.html">Browse products</a></div>';
+        updateCartCountUI();
+        return;
+      }
+
+      // build card-list markup
+      const itemsHtml = cart.map(item => {
+        const unit = +(item.price * (1 - (item.discount||0)/100));
+        return `
+          <article class="cart-item-card" data-id="${item.id}">
+            <div class="card-grid">
+              <div class="card-media">
+                <img src="${item.image || '../images/product-1.svg'}" alt="${item.title}" class="cart-item-img" />
+              </div>
+
+              <div class="card-info">
+                <strong class="card-title">${item.title}</strong>
+                <div class="card-desc">${item.desc || ''}</div>
+
+                <div class="card-controls" style="margin-top:.6rem;display:flex;gap:.8rem;align-items:center">
+                  <div class="qty-controls">
+                    <button class="qty-decrease" data-id="${item.id}" aria-label="Decrease">−</button>
+                    <input type="number" min="1" value="${item.qty || 1}" data-id="${item.id}" class="qty-input" />
+                    <button class="qty-increase" data-id="${item.id}" aria-label="Increase">+</button>
+                  </div>
+                  <button class="remove-btn" data-id="${item.id}" aria-label="Remove">Remove</button>
+                </div>
+              </div>
+
+              <div class="card-price">
+                <div class="unit-price">${formatPrice(unit)}</div>
+                <div class="subtotal">Subtotal: <strong>${formatPrice(unit * (item.qty||1))}</strong></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const subtotal = cart.reduce((s,it) => s + ((it.price * (1 - (it.discount||0)/100)) * (it.qty||1)), 0);
+
+      root.innerHTML = `
+        <div class="cart-list-wrapper" style="padding:1rem">
+          <div class="cart-list">
+            ${itemsHtml}
+          </div>
+
+          <div class="cart-summary">
+            <div class="totals">Total: ${formatPrice(subtotal)}</div>
+            <div class="cart-actions">
+              <button id="clear-cart" class="btn clear-cart-btn">Clear Cart</button>
+              <button id="place-order" class="btn place-order-btn">Proceed to Checkout</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // attach handlers using delegation-friendly selectors
+      root.querySelectorAll('.qty-decrease').forEach(b => b.addEventListener('click', onQtyChange));
+      root.querySelectorAll('.qty-increase').forEach(b => b.addEventListener('click', onQtyChange));
+      root.querySelectorAll('.qty-input').forEach(i => i.addEventListener('change', onQtyInput));
+      root.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', onRemove));
+      document.getElementById('clear-cart').addEventListener('click', onClearCart);
+      document.getElementById('place-order').addEventListener('click', onPlaceOrder);
+
+      updateCartCountUI();
+    }
+
+    function onQtyChange(e){
+      const id = e.currentTarget.dataset.id;
+      const cart = loadCart();
+      const item = cart.find(x => String(x.id) === String(id));
+      if (!item) return;
+      const delta = e.currentTarget.classList.contains('qty-increase') ? 1 : -1;
+      item.qty = Math.max(1, (item.qty || 1) + delta);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function onQtyInput(e){
+      const id = e.currentTarget.dataset.id;
+      const val = parseInt(e.currentTarget.value, 10) || 1;
+      const cart = loadCart();
+      const item = cart.find(x => String(x.id) === String(id));
+      if (!item) return;
+      item.qty = Math.max(1, val);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function onRemove(e){
+      const id = e.currentTarget.dataset.id;
+      let cart = loadCart();
+      cart = cart.filter(x => String(x.id) !== String(id));
+      saveCart(cart);
+      renderCart();
+    }
+
+    function onClearCart(){
+      if (!confirm('Clear all items from cart?')) return;
+      saveCart([]);
+      renderCart();
+    }
+
+    function onPlaceOrder(){
+      if (!confirm('Proceed to checkout?')) return;
+      // demo: clear and confirm
+      saveCart([]);
+      alert('Thank you — your order is placed (demo).');
+      renderCart();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+      updateCartCountUI();
+      // global search wiring (optional)
+      const gBtn = document.getElementById('global-search-btn');
+      const gInput = document.getElementById('global-search');
+      if (gBtn && gInput) {
+        gBtn.addEventListener('click', () => {
+          const q = (gInput.value || '').trim();
+          location.href = 'products/index.html' + (q ? ('?q=' + encodeURIComponent(q)) : '');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

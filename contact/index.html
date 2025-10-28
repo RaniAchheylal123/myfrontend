@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Spotlight — Contact</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a class="logo" href="../home/index.html"><span class="brand-name">Sports Spotlight</span></a>
+
+      <form class="header-search" role="search" action="#" onsubmit="return false;">
+        <input id="global-search" type="search" placeholder="Search products, categories..." aria-label="Search products" />
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="nav-list" class="nav-list">
+          <li><a href="../home/index.html" class="nav-link">Home</a></li>
+          <li><a href="../product/index.html" class="nav-link">Products</a></li>
+          <li><a href="../about/index.html" class="nav-link">About</a></li>
+          <li><a href="index.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-btn" href="../auth/login.html">Log in</a>
+        <a class="cart-btn" href="/html/cart.html" aria-label="View cart">Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+
+    <div class="header-hero">
+      <h1>Contact</h1>
+      <p class="lead">Have a question? Send us a message.</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding:2rem 1rem;">
+    <section class="section">
+      <div class="section-head">
+        <h2>Contact Us</h2>
+        <p class="muted">We’re here to help — drop us a message and we’ll respond within 1–2 business days.</p>
+      </div>
+
+      <div class="contact-grid">
+        <form id="contact-form" class="contact-form" action="#" method="post" onsubmit="alert('Message sent (demo)'); return false;">
+          <div class="row">
+            <div class="col"><input name="name" required placeholder="Full name" /></div>
+            <div class="col"><input name="email" type="email" required placeholder="Email address" /></div>
+          </div>
+          <input name="subject" placeholder="Subject" />
+          <textarea name="message" rows="6" placeholder="Your message" required></textarea>
+          <div style="display:flex;gap:.6rem;align-items:center">
+            <button class="submit-btn" type="submit">Send message</button>
+            <button type="reset" class="submit-btn" style="background:linear-gradient(90deg,#6b7280,#4b5563)">Reset</button>
+          </div>
+        </form>
+
+        <aside class="contact-details">
+          <h4>Our office</h4>
+          <p class="muted">
+            Eternal University<br />
+            Baru Sahib, Himachal Pradesh
+          </p>
+
+          <h4 style="margin-top:1rem">Contact</h4>
+          <p><strong>Email:</strong>
+            <a href="mailto:raniachheylal24@navgurukul.org" target="_blank" rel="noopener noreferrer">raniachheylal24@navgurukul.org</a>
+          </p>
+          <p><strong>Phone:</strong>
+            <a href="tel:+919311831213" target="_blank" rel="noopener noreferrer">+91 93118 31213</a>
+          </p>
+
+          <h4 style="margin-top:1rem">Follow us</h4>
+          <div class="social-inline">
+            <a href="https://www.instagram.com/r.kumari_17" target="_blank" rel="noopener noreferrer" aria-label="Instagram"  id ="insta" style="background: linear-gradient(90deg, #0b3d91 0%, #0b47a1 100%); color: white;">Instagram</a>
+            <a href="https://www.facebook.com/rani.kumari" target="_blank" rel="noopener noreferrer" aria-label="Facebook"  id="facebook" style="background: linear-gradient(90deg, #0b3d91 0%, #0b47a1 100%); color: white;">Facebook</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a class="logo" href="../home/index.html"><span class="brand-name">Sports Spotlight</span></a>
+        <p class="muted">Quality gear for athletes and weekend warriors.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="muted">&copy; 2025 Sports Spotlight — All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

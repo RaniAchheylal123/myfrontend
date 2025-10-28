@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Spotlight — Products</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="home">
+    <div class="header-inner">
+      <a class="logo" href="../home/index.html"><span class="brand-name">Sports Spotlight</span></a>
+
+      <form class="header-search" role="search" action="#" onsubmit="return false;">
+        <input id="product-search" type="search" placeholder="Search for sports gear…" aria-label="Search products" />
+        <button id="product-search-btn" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul id="nav-list" class="nav-list">
+          <li><a href="../home/index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html" class="nav-link">Products</a></li>
+          <li><a href="../about/index.html" class="nav-link">About</a></li>
+          <li><a href="../contact/index.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-btn" href="../auth/login.html">Log in</a>
+        <a class="cart-btn" href="#" aria-label="View cart">Cart <span class="cart-count">0</span></a>
+      </div>
+    </div>
+
+    <div class="header-hero">
+      <h1>Products</h1>
+      <p class="lead">Filter by category or browse all products.</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Categories</h2>
+      <nav id="categories" class="categories">
+        <!-- categories rendered by JS -->
+      </nav>
+    </aside>
+
+    <section id="products-section" class="products-section">
+      <div class="products-controls">
+        <span id="results-info"></span>
+      </div>
+      <div id="products" class="products-grid">
+        <!-- product cards rendered by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a class="logo" href="../home/index.html"><span class="brand-name">Sports Spotlight</span></a>
+        <p class="muted">Quality gear for athletes and weekend warriors.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="../home/index.html">Home</a></li>
+          <li><a href="index.html">Products</a></li>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <address class="muted contact-block">
+          Email: <a href="mailto:raniachheylal24@navgurukul.org" target="_blank" rel="noopener noreferrer">raniachheylal24@navgurukul.org</a><br/>
+          Phone: <a href="tel:+919311831213" target="_blank" rel="noopener noreferrer">+91 93118 31213</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <div class="social">
+          <a class="social-link" href="https://www.instagram.com/r.kumari_17" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a class="social-link" href="https://www.facebook.com/rani.kumari" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="muted">&copy; 2025 Sports Spotlight — Built with care.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js" defer></script>
+</body>
+</html>

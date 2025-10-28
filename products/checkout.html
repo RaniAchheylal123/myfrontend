@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Sports Spotlight</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="../home/index.html"><span class="brand-name">Sports Spotlight</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../home/index.html" class="nav-link">Home</a></li>
+          <li><a href="index.html" class="nav-link">Products</a></li>
+          <li><a href="../about/index.html" class="nav-link">About</a></li>
+          <li><a href="../contact/index.html" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions"><a class="cart-btn" href="#">Cart <span class="cart-count">0</span></a></div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:2rem 1rem;">
+    <h1>Checkout</h1>
+    <div id="checkout-area">
+      <p>Loading cart...</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-col brand-col">
+        <a class="logo" href="../home/index.html"><span class="brand-name">Sports Spotlight</span></a>
+        <p class="muted">Quality gear for athletes and weekend warriors.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="../home/index.html">Home</a></li>
+          <li><a href="index.html">Products</a></li>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="../contact/index.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p class="muted">&copy; 2025 My Store — All rights reserved.</p></div>
+  </footer>
+
+  <script>
+    const CART_KEY = 'mystore_cart';
+    function loadCart() { try{ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }catch(e){return [];} }
+    function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+    function formatPrice(v){ return '$' + v.toFixed(2); }
+
+    function renderCheckout(){
+      const cart = loadCart();
+      const area = document.getElementById('checkout-area');
+      if (!cart || cart.length === 0) {
+        area.innerHTML = '<p>Your cart is empty. <a href="index.html">Continue shopping</a></p>';
+        document.querySelectorAll('.cart-count').forEach(el => el.textContent = 0);
+        return;
+      }
+      let rows = cart.map(it => {
+        const discounted = +(it.price * (1 - (it.discount||0)/100));
+        return `<tr>
+          <td><strong>${it.title}</strong><div style="color:var(--muted);font-size:.9rem">${it.qty} × ${formatPrice(discounted)}</div></td>
+          <td style="width:140px">${formatPrice(discounted * it.qty)}</td>
+        </tr>`;
+      }).join('');
+      const subtotal = cart.reduce((s, it) => s + ((it.price * (1 - (it.discount||0)/100)) * (it.qty||1)), 0);
+      area.innerHTML = `
+        <table class="checkout-table" role="table"><thead><tr><th>Item</th><th>Subtotal</th></tr></thead><tbody>${rows}</tbody></table>
+        <div class="checkout-summary"><div><strong>Total</strong></div><div><strong>${formatPrice(subtotal)}</strong></div></div>
+        <div style="margin-top:1rem;display:flex;gap:.6rem">
+          <button id="place-order" class="buy-now-btn">Place Order</button>
+          <a href="index.html" class="add-cart-btn" style="background:#6b7280">Continue shopping</a>
+        </div>
+      `;
+      document.querySelectorAll('.cart-count').forEach(el => el.textContent = cart.reduce((s, it) => s + (it.qty||0), 0) );
+      document.getElementById('place-order').addEventListener('click', () => {
+        saveCart([]);
+        document.querySelectorAll('.cart-count').forEach(el => el.textContent = 0);
+        alert('Thank you — your order is placed (demo).');
+        renderCheckout();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', renderCheckout);
+  </script>
+</body>
+</html>
